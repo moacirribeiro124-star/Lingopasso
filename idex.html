@@ -1,0 +1,1595 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>LingoPasso - Aprenda Idiomas Passo a Passo</title>
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF2FF;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-light: #E0E7FF;
+      --accent: #10B981;
+      --accent-light: #D1FAE5;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(79, 70, 229, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: #E2E8F0;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Mobile-first App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      padding: 14px 16px 12px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #6366F1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .audio-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Language Selector Bar */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .lang-select-wrap {
+      display: flex;
+      flex-direction: column;
+      padding: 2px 6px;
+    }
+
+    .lang-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .lang-select {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      width: 100%;
+      padding-right: 14px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right center;
+    }
+
+    .swap-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swap-btn:active {
+      transform: rotate(180deg) scale(0.92);
+      background: var(--primary-light);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 16px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Pills */
+    .category-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-step-label {
+      color: var(--primary);
+    }
+
+    .progress-percent {
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Lesson Phrase Card */
+    .phrase-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phrase-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .target-lang-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .phrase-target-box {
+      text-align: center;
+      padding: 16px 10px;
+      background: linear-gradient(180deg, #F8FAFF 0%, #EEF2FF 100%);
+      border-radius: var(--radius-md);
+      border: 1px solid #E0E7FF;
+    }
+
+    .phrase-target {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .phrase-pinyin {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .phrase-native-divider {
+      width: 40px;
+      height: 2px;
+      background: #CBD5E1;
+      margin: 10px auto;
+      border-radius: 99px;
+    }
+
+    .phrase-native {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Audio Controls */
+    .audio-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-audio {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-audio:active {
+      transform: scale(0.96);
+    }
+
+    .btn-audio-normal {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-audio-slow {
+      background: var(--accent-light);
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    /* Vocab Breakdown inside Lesson */
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .vocab-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vocab-word-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vocab-word-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vocab-word-target {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .vocab-word-pinyin {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .vocab-word-native {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .mini-audio-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .mini-audio-btn:active {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(0.92);
+    }
+
+    /* Step Navigation Buttons */
+    .step-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-prev {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-next {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-skip {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Search Glossary Tab */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Conversation Tab */
+    .dialogue-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialogue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dialogue-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chat-bubble {
+      padding: 12px 14px;
+      border-radius: 16px;
+      max-width: 90%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .chat-bubble.incoming {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-bubble.outgoing {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-speaker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .chat-text {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .chat-pinyin {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .chat-bubble.outgoing .chat-pinyin {
+      color: #C7D2FE;
+    }
+
+    .chat-translation {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(100, 116, 139, 0.25);
+      padding-top: 4px;
+      margin-top: 2px;
+    }
+
+    .chat-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chat-chip-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reply-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .reply-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .reply-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .reply-btn.correct {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: #065F46;
+    }
+
+    .reply-btn.wrong {
+      border-color: var(--danger);
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .feedback-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: var(--accent-light);
+      color: #065F46;
+    }
+
+    .feedback-box.error {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .bottom-tab {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .bottom-tab.active {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header & Language Selector -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <span>LingoPasso</span>
+        </div>
+        <div class="audio-badge" id="audioStatus">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          Áudio Ativo
+        </div>
+      </div>
+
+      <div class="lang-bar">
+        <div class="lang-select-wrap">
+          <span class="lang-label">Meu idioma</span>
+          <select id="nativeLangSelect" class="lang-select" aria-label="Meu idioma nativo"></select>
+        </div>
+
+        <button class="swap-btn" id="swapLangsBtn" title="Inverter idiomas" aria-label="Inverter idiomas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+
+        <div class="lang-select-wrap">
+          <span class="lang-label">Quero aprender</span>
+          <select id="targetLangSelect" class="lang-select" aria-label="Idioma que quero aprender"></select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: PASSO A PASSO -->
+      <section id="tab-steps" class="tab-panel active">
+        <div class="category-scroll" id="categoryFilter"></div>
+
+        <div class="progress-card">
+          <div class="progress-header">
+            <span class="progress-step-label" id="progressLabel">Passo 1 de 12</span>
+            <span class="progress-percent" id="progressPercent">8%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 8%;"></div>
+          </div>
+        </div>
+
+        <article class="phrase-card">
+          <div class="phrase-meta">
+            <span class="cat-tag" id="phraseCategory">Cumprimentos</span>
+            <span class="target-lang-tag" id="phraseLangBadge">Inglês</span>
+          </div>
+
+          <div class="phrase-target-box">
+            <div class="phrase-target" id="phraseTarget">Hello, how are you?</div>
+            <div class="phrase-pinyin" id="phrasePinyin" style="display: none;"></div>
+            <div class="phrase-native-divider"></div>
+            <div class="phrase-native" id="phraseNative">Olá, como você está?</div>
+          </div>
+
+          <div class="audio-controls">
+            <button class="btn-audio btn-audio-normal" id="speakNormalBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+              Ouvir (1x)
+            </button>
+            <button class="btn-audio btn-audio-slow" id="speakSlowBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Lento (0.7x)
+            </button>
+          </div>
+
+          <div class="section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            Vocabulário da Frase
+          </div>
+          <div class="vocab-breakdown" id="vocabBreakdown"></div>
+        </article>
+
+        <div class="step-nav">
+          <button class="nav-btn btn-prev" id="prevStepBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Anterior
+          </button>
+          <button class="nav-btn btn-next" id="nextStepBtn">
+            Próximo passo
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <button class="btn-skip" id="skipStepBtn">Pular passo</button>
+      </section>
+
+      <!-- TAB 2: VOCABULÁRIO (GLOSSÁRIO) -->
+      <section id="tab-vocab" class="tab-panel">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="glossarySearch" class="search-input" placeholder="Buscar palavra ou tradução...">
+        </div>
+        <div class="glossary-list" id="glossaryList"></div>
+      </section>
+
+      <!-- TAB 3: CONVERSAÇÃO -->
+      <section id="tab-chat" class="tab-panel">
+        <div class="category-scroll" id="dialogueSelector"></div>
+        <div class="dialogue-card" id="dialogueCard"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-tab active" data-tab="steps">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        Passo a Passo
+      </button>
+      <button class="bottom-tab" data-tab="vocab">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        Vocabulário
+      </button>
+      <button class="bottom-tab" data-tab="chat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        Conversação
+      </button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    // Idiomas suportados
+    const LANGUAGES = [
+      { code: 'pt-BR', name: 'Português', flag: '🇧🇷' },
+      { code: 'en-US', name: 'Inglês', flag: '🇺🇸' },
+      { code: 'fr-FR', name: 'Francês', flag: '🇫🇷' },
+      { code: 'zh-CN', name: 'Mandarim', flag: '🇨🇳' },
+      { code: 'es-ES', name: 'Espanhol', flag: '🇪🇸' }
+    ];
+
+    const CATEGORIES = ['Todas', 'Cumprimentos', 'Viagem/Restaurante', 'Dia a Dia', 'Conversação'];
+
+    // Banco de Frases Passo a Passo com vocabulário por palavra
+    const LESSONS = [
+      {
+        category: 'Cumprimentos',
+        text: {
+          'pt-BR': 'Olá, como você está?',
+          'en-US': 'Hello, how are you?',
+          'fr-FR': 'Bonjour, comment allez-vous ?',
+          'zh-CN': '你好，你好吗？',
+          'es-ES': 'Hola, ¿cómo estás?'
+        },
+        pinyin: {
+          'zh-CN': 'Nǐ hǎo, nǐ hǎo ma?'
+        },
+        words: [
+          {
+            'pt-BR': 'Olá',
+            'en-US': 'Hello',
+            'fr-FR': 'Bonjour',
+            'zh-CN': '你好',
+            'es-ES': 'Hola',
+            pinyin: 'Nǐ hǎo'
+          },
+          {
+            'pt-BR': 'Como você está?',
+            'en-US': 'How are you?',
+            'fr-FR': 'Comment allez-vous ?',
+            'zh-CN': '你好吗？',
+            'es-ES': '¿Cómo estás?',
+            pinyin: 'Nǐ hǎo ma?'
+          }
+        ]
+      },
+      {
+        category: 'Cumprimentos',
+        text: {
+          'pt-BR': 'Bom dia! Prazer em conhecer você.',
+          'en-US': 'Good morning! Nice to meet you.',
+          'fr-FR': 'Bonjour ! Ravi de vous rencontrer.',
+          'zh-CN': '早上好！很高兴认识你。',
+          'es-ES': '¡Buenos días! Mucho gusto.'
+        },
+        pinyin: {
+          'zh-CN': 'Zǎoshang hǎo! Hěn gāoxìng rènshi nǐ.'
+        },
+        words: [
+          { 'pt-BR': 'Bom dia', 'en-US': 'Good morning', 'fr-FR': 'Bonjour', 'zh-CN': '早上好', 'es-ES': 'Buenos días', pinyin: 'Zǎoshang hǎo' },
+          { 'pt-BR': 'Prazer / Feliz', 'en-US': 'Nice / Happy', 'fr-FR': 'Ravi', 'zh-CN': '很高兴', 'es-ES': 'Mucho gusto', pinyin: 'Hěn gāoxìng' },
+          { 'pt-BR': 'Conhecer você', 'en-US': 'To meet you', 'fr-FR': 'Vous rencontrer', 'zh-CN': '认识你', 'es-ES': 'Conocerte', pinyin: 'Rènshi nǐ' }
+        ]
+      },
+      {
+        category: 'Cumprimentos',
+        text: {
+          'pt-BR': 'Muito obrigado pela sua ajuda.',
+          'en-US': 'Thank you very much for your help.',
+          'fr-FR': 'Merci beaucoup pour votre aide.',
+          'zh-CN': '非常感谢你的帮助。',
+          'es-ES': 'Muchas gracias por tu ayuda.'
+        },
+        pinyin: {
+          'zh-CN': 'Fēicháng gǎnxiè nǐ de bāngzhù.'
+        },
+        words: [
+          { 'pt-BR': 'Muito obrigado', 'en-US': 'Thank you very much', 'fr-FR': 'Merci beaucoup', 'zh-CN': '非常感谢', 'es-ES': 'Muchas gracias', pinyin: 'Fēicháng gǎnxiè' },
+          { 'pt-BR': 'Sua', 'en-US': 'Your', 'fr-FR': 'Votre', 'zh-CN': '你的', 'es-ES': 'Tu', pinyin: 'Nǐ de' },
+          { 'pt-BR': 'Ajuda', 'en-US': 'Help', 'fr-FR': 'Aide', 'zh-CN': '帮助', 'es-ES': 'Ayuda', pinyin: 'Bāngzhù' }
+        ]
+      },
+      {
+        category: 'Viagem/Restaurante',
+        text: {
+          'pt-BR': 'Com licença, onde fica o banheiro?',
+          'en-US': 'Excuse me, where is the bathroom?',
+          'fr-FR': 'Excusez-moi, où sont les toilettes ?',
+          'zh-CN': '请问，洗手间在哪里？',
+          'es-ES': 'Disculpa, ¿dónde está el baño?'
+        },
+        pinyin: {
+          'zh-CN': 'Qǐngwèn, xǐshǒujiān zài nǎlǐ?'
+        },
+        words: [
+          { 'pt-BR': 'Com licença', 'en-US': 'Excuse me', 'fr-FR': 'Excusez-moi', 'zh-CN': '请问', 'es-ES': 'Disculpa', pinyin: 'Qǐngwèn' },
+          { 'pt-BR': 'Banheiro', 'en-US': 'Bathroom', 'fr-FR': 'Toilettes', 'zh-CN': '洗手间', 'es-ES': 'Baño', pinyin: 'Xǐshǒujiān' },
+          { 'pt-BR': 'Onde fica?', 'en-US': 'Where is?', 'fr-FR': 'Où sont ?', 'zh-CN': '在哪里？', 'es-ES': '¿Dónde está?', pinyin: 'Zài nǎlǐ?' }
+        ]
+      },
+      {
+        category: 'Viagem/Restaurante',
+        text: {
+          'pt-BR': 'Eu gostaria de um copo de água, por favor.',
+          'en-US': 'I would like a glass of water, please.',
+          'fr-FR': "Je voudrais un verre d'eau, s'il vous plaît.",
+          'zh-CN': '请给我一杯水。',
+          'es-ES': 'Quisiera un vaso de agua, por favor.'
+        },
+        pinyin: {
+          'zh-CN': 'Qǐng gěi wǒ yī bēi shuǐ.'
+        },
+        words: [
+          { 'pt-BR': 'Por favor', 'en-US': 'Please', 'fr-FR': "S'il vous plaît", 'zh-CN': '请', 'es-ES': 'Por favor', pinyin: 'Qǐng' },
+          { 'pt-BR': 'Um copo', 'en-US': 'A glass', 'fr-FR': 'Un verre', 'zh-CN': '一杯', 'es-ES': 'Un vaso', pinyin: 'Yī bēi' },
+          { 'pt-BR': 'Água', 'en-US': 'Water', 'fr-FR': 'Eau', 'zh-CN': '水', 'es-ES': 'Agua', pinyin: 'Shuǐ' }
+        ]
+      },
+      {
+        category: 'Viagem/Restaurante',
+        text: {
+          'pt-BR': 'Quanto custa isto?',
+          'en-US': 'How much does this cost?',
+          'fr-FR': 'Combien ça coûte ?',
+          'zh-CN': '这个多少钱？',
+          'es-ES': '¿Cuánto cuesta esto?'
+        },
+        pinyin: {
+          'zh-CN': 'Zhège duōshǎo qián?'
+        },
+        words: [
+          { 'pt-BR': 'Isto', 'en-US': 'This', 'fr-FR': 'Ça / Ceci', 'zh-CN': '这个', 'es-ES': 'Esto', pinyin: 'Zhège' },
+          { 'pt-BR': 'Quanto custa?', 'en-US': 'How much?', 'fr-FR': 'Combien ?', 'zh-CN': '多少钱？', 'es-ES': '¿Cuánto cuesta?', pinyin: 'Duōshǎo qián?' }
+        ]
+      },
+      {
+        category: 'Dia a Dia',
+        text: {
+          'pt-BR': 'Que horas são agora?',
+          'en-US': 'What time is it now?',
+          'fr-FR': 'Quelle heure est-il maintenant ?',
+          'zh-CN': '现在几点了？',
+          'es-ES': '¿Qué hora es ahora?'
+        },
+        pinyin: {
+          'zh-CN': 'Xiànzài jǐ diǎn le?'
+        },
+        words: [
+          { 'pt-BR': 'Agora', 'en-US': 'Now', 'fr-FR': 'Maintenant', 'zh-CN': '现在', 'es-ES': 'Ahora', pinyin: 'Xiànzài' },
+          { 'pt-BR': 'Que horas?', 'en-US': 'What time?', 'fr-FR': 'Quelle heure ?', 'zh-CN': '几点了？', 'es-ES': '¿Qué hora es?', pinyin: 'Jǐ diǎn le?' }
+        ]
+      },
+      {
+        category: 'Dia a Dia',
+        text: {
+          'pt-BR': 'Eu estou aprendendo um novo idioma.',
+          'en-US': 'I am learning a new language.',
+          'fr-FR': "J'apprends une nouvelle langue.",
+          'zh-CN': '我正在学习一门新语言。',
+          'es-ES': 'Estoy aprendiendo un nuevo idioma.'
+        },
+        pinyin: {
+          'zh-CN': 'Wǒ zhèngzài xuéxí yī mén xīn yǔyán.'
+        },
+        words: [
+          { 'pt-BR': 'Eu', 'en-US': 'I', 'fr-FR': 'Je', 'zh-CN': '我', 'es-ES': 'Yo', pinyin: 'Wǒ' },
+          { 'pt-BR': 'Aprendendo', 'en-US': 'Learning', 'fr-FR': 'Apprends', 'zh-CN': '学习', 'es-ES': 'Aprendiendo', pinyin: 'Xuéxí' },
+          { 'pt-BR': 'Novo idioma', 'en-US': 'New language', 'fr-FR': 'Nouvelle langue', 'zh-CN': '新语言', 'es-ES': 'Nuevo idioma', pinyin: 'Xīn yǔyán' }
+        ]
+      },
+      {
+        category: 'Dia a Dia',
+        text: {
+          'pt-BR': 'Hoje o dia está muito bonito.',
+          'en-US': 'Today is a very beautiful day.',
+          'fr-FR': "Aujourd'hui, il fait très beau.",
+          'zh-CN': '今天天气很好。',
+          'es-ES': 'Hoy hace un día muy bonito.'
+        },
+        pinyin: {
+          'zh-CN': 'Jīntiān tiānqì hěn hǎo.'
+        },
+        words: [
+          { 'pt-BR': 'Hoje', 'en-US': 'Today', 'fr-FR': "Aujourd'hui", 'zh-CN': '今天', 'es-ES': 'Hoy', pinyin: 'Jīntiān' },
+          { 'pt-BR': 'Clima / Tempo', 'en-US': 'Weather', 'fr-FR': 'Temps', 'zh-CN': '天气', 'es-ES': 'Tiempo / Día', pinyin: 'Tiānqì' },
+          { 'pt-BR': 'Muito bom / bonito', 'en-US': 'Very good / nice', 'fr-FR': 'Très beau', 'zh-CN': '很好', 'es-ES': 'Muy bonito', pinyin: 'Hěn hǎo' }
+        ]
+      },
+      {
+        category: 'Conversação',
+        text: {
+          'pt-BR': 'Você pode falar mais devagar, por favor?',
+          'en-US': 'Can you speak more slowly, please?',
+          'fr-FR': "Pouvez-vous parler plus lentement, s'il vous plaît ?",
+          'zh-CN': '请说慢一点，可以吗？',
+          'es-ES': '¿Puedes hablar más despacio, por favor?'
+        },
+        pinyin: {
+          'zh-CN': 'Qǐng shuō màn yīdiǎn, kěyǐ ma?'
+        },
+        words: [
+          { 'pt-BR': 'Falar', 'en-US': 'Speak', 'fr-FR': 'Parler', 'zh-CN': '说', 'es-ES': 'Hablar', pinyin: 'Shuō' },
+          { 'pt-BR': 'Mais devagar', 'en-US': 'More slowly', 'fr-FR': 'Plus lentement', 'zh-CN': '慢一点', 'es-ES': 'Más despacio', pinyin: 'Màn yīdiǎn' },
+          { 'pt-BR': 'Pode ser?', 'en-US': 'Can you?', 'fr-FR': 'Pouvez-vous ?', 'zh-CN': '可以吗？', 'es-ES': '¿Puedes?', pinyin: 'Kěyǐ ma?' }
+        ]
+      },
+      {
+        category: 'Conversação',
+        text: {
+          'pt-BR': 'Eu entendi perfeitamente!',
+          'en-US': 'I understood perfectly!',
+          'fr-FR': "J'ai parfaitement compris !",
+          'zh-CN': '我完全明白了！',
+          'es-ES': '¡Entendí perfectamente!'
+        },
+        pinyin: {
+          'zh-CN': 'Wǒ wánquán míngbái le!'
+        },
+        words: [
+          { 'pt-BR': 'Perfeitamente', 'en-US': 'Perfectly', 'fr-FR': 'Parfaitement', 'zh-CN': '完全', 'es-ES': 'Perfectamente', pinyin: 'Wánquán' },
+          { 'pt-BR': 'Entendi', 'en-US': 'Understood', 'fr-FR': 'Compris', 'zh-CN': '明白了', 'es-ES': 'Entendí', pinyin: 'Míngbái le' }
+        ]
+      },
+      {
+        category: 'Conversação',
+        text: {
+          'pt-BR': 'Nos vemos amanhã. Tchau!',
+          'en-US': 'See you tomorrow. Bye!',
+          'fr-FR': 'À demain. Au revoir !',
+          'zh-CN': '明天见。再见！',
+          'es-ES': 'Nos vemos mañana. ¡Adiós!'
+        },
+        pinyin: {
+          'zh-CN': 'Míngtiān jiàn. Zàijiàn!'
+        },
+        words: [
+          { 'pt-BR': 'Amanhã', 'en-US': 'Tomorrow', 'fr-FR': 'Demain', 'zh-CN': '明天', 'es-ES': 'Mañana', pinyin: 'Míngtiān' },
+          { 'pt-BR': 'Nos vemos', 'en-US': 'See you', 'fr-FR': 'À bientôt', 'zh-CN': '见', 'es-ES': 'Nos vemos', pinyin: 'Jiàn' },
+          { 'pt-BR': 'Tchau', 'en-US': 'Bye', 'fr-FR': 'Au revoir', 'zh-CN': '再见', 'es-ES': 'Adiós', pinyin: 'Zàijiàn' }
+        ]
+      }
+    ];
+
+    // Diálogos Interativos
+    const DIALOGUES = [
+      {
+        id: 'cafe',
+        title: 'No Café',
+        prompt: {
+          'pt-BR': 'Olá! O que você gostaria de beber hoje?',
+          'en-US': 'Hello! What would you like to drink today?',
+          'fr-FR': "Bonjour ! Qu'aimeriez-vous boire aujourd'hui ?",
+          'zh-CN': '你好！你今天想喝什么？',
+          'es-ES': '¡Hola! ¿Qué te gustaría beber hoy?'
+        },
+        promptPinyin: 'Nǐ hǎo! Nǐ jīntiān xiǎng hē shénme?',
+        options: [
+          {
+            correct: true,
+            text: {
+              'pt-BR': 'Um café e um copo de água, por favor.',
+              'en-US': 'A coffee and a glass of water, please.',
+              'fr-FR': "Un café et un verre d'eau, s'il vous plaît.",
+              'zh-CN': '请给我一杯咖啡和一杯水。',
+              'es-ES': 'Un café y un vaso de agua, por favor.'
+            },
+            pinyin: 'Qǐng gěi wǒ yī bēi kāfēi hé yī bēi shuǐ.'
+          },
+          {
+            correct: false,
+            text: {
+              'pt-BR': 'O banheiro fica logo ali.',
+              'en-US': 'The bathroom is right over there.',
+              'fr-FR': 'Les toilettes sont juste là.',
+              'zh-CN': '洗手间就在那边。',
+              'es-ES': 'El baño está justo allí.'
+            },
+            pinyin: 'Xǐshǒujiān jiù zài nàbiān.'
+          }
+        ]
+      },
+      {
+        id: 'intro',
+        title: 'Conhecendo Alguém',
+        prompt: {
+          'pt-BR': 'Prazer em conhecer você! Você fala este idioma?',
+          'en-US': 'Nice to meet you! Do you speak this language?',
+          'fr-FR': 'Ravi de vous rencontrer ! Parlez-vous cette langue ?',
+          'zh-CN': '很高兴认识你！你会说这种语言吗？',
+          'es-ES': '¡Mucho gusto! ¿Hablas este idioma?'
+        },
+        promptPinyin: 'Hěn gāoxìng rènshi nǐ! Nǐ huì shuō zhè zhǒng yǔyán ma?',
+        options: [
+          {
+            correct: true,
+            text: {
+              'pt-BR': 'Um pouco! Estou aprendendo passo a passo.',
+              'en-US': 'A little! I am learning step by step.',
+              'fr-FR': "Un peu ! J'apprends pas à pas.",
+              'zh-CN': '一点点！我正在一步一步学习。',
+              'es-ES': '¡Un poco! Estoy aprendiendo paso a paso.'
+            },
+            pinyin: 'Yīdiǎndiǎn! Wǒ zhèngzài yībù yībù xuéxí.'
+          },
+          {
+            correct: false,
+            text: {
+              'pt-BR': 'São três horas da tarde.',
+              'en-US': 'It is three in the afternoon.',
+              'fr-FR': 'Il est trois heures de l’après-midi.',
+              'zh-CN': '现在是下午三点。',
+              'es-ES': 'Son las tres de la tarde.'
+            },
+            pinyin: 'Xiànzài shì xiàwǔ sān diǎn.'
+          }
+        ]
+      }
+    ];
+
+    // Estado da Aplicação
+    let state = {
+      nativeLang: 'pt-BR',
+      targetLang: 'en-US',
+      category: 'Todas',
+      stepIndex: 0,
+      activeDialogueId: 'cafe',
+      showPromptTranslation: false,
+      selectedOptionIdx: null
+    };
+
+    // Utilitários
+    function getLangMeta(code) {
+      return LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Síntese de Voz (Web Speech API)
+    function speak(text, langCode, rate = 1) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Seu navegador não suporta áudio nativo.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = langCode;
+      utterance.rate = rate;
+      utterance.pitch = 1;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matched = voices.find(v => v.lang === langCode) || voices.find(v => v.lang.startsWith(langCode.split('-')[0]));
+      if (matched) utterance.voice = matched;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Inicializar seletores de idioma
+    function initLangSelectors() {
+      const nativeSel = document.getElementById('nativeLangSelect');
+      const targetSel = document.getElementById('targetLangSelect');
+      nativeSel.innerHTML = '';
+      targetSel.innerHTML = '';
+
+      LANGUAGES.forEach(lang => {
+        const opt1 = new Option(`${lang.flag} ${lang.name}`, lang.code);
+        const opt2 = new Option(`${lang.flag} ${lang.name}`, lang.code);
+        nativeSel.add(opt1);
+        targetSel.add(opt2);
+      });
+
+      nativeSel.value = state.nativeLang;
+      targetSel.value = state.targetLang;
+
+      nativeSel.addEventListener('change', (e) => {
+        if (e.target.value === state.targetLang) {
+          state.targetLang = state.nativeLang;
+          targetSel.value = state.targetLang;
+        }
+        state.nativeLang = e.target.value;
+        renderAll();
+      });
+
+      targetSel.addEventListener('change', (e) => {
+        if (e.target.value === state.nativeLang) {
+          state.nativeLang = state.targetLang;
+          nativeSel.value = state.nativeLang;
+        }
+        state.targetLang = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('swapLangsBtn').addEventListener('click', () => {
+        const temp = state.nativeLang;
+        state.nativeLang = state.targetLang;
+        state.targetLang = temp;
+        nativeSel.value = state.nativeLang;
+        targetSel.value = state.targetLang;
+        showToast('Idiomas alternados!');
+        renderAll();
+      });
+    }
+
+    // Filtrar lições por categoria
+    function getFilteredLessons() {
+      if (state.category === 'Todas') return LESSONS;
+      return LESSONS.filter(l => l.category === state.category);
+    }
+
+    // Renderizar pílulas de categoria
+    function renderCategories() {
+      const container = document.getElementById('categoryFilter');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = `cat-pill ${state.category === cat ? 'active' : ''}`;
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          state.category = cat;
+          state.stepIndex = 0;
+          renderCategories();
+          renderLesson();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Renderizar lição atual
+    function renderLesson() {
+      const lessons = getFilteredLessons();
+      if (state.stepIndex >= lessons.length) state.stepIndex = 0;
+      const lesson = lessons[state.stepIndex];
+      const total = lessons.length;
+      const current = state.stepIndex + 1;
+      const percent = Math.round((current / total) * 100);
+
+      document.getElementById('progressLabel').textContent = `Passo ${current} de ${total}`;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('progressFill').style.width = `${percent}%`;
+
+      document.getElementById('phraseCategory').textContent = lesson.category;
+      const targetMeta = getLangMeta(state.targetLang);
+      document.getElementById('phraseLangBadge').textContent = `${targetMeta.flag} ${targetMeta.name}`;
+
+      document.getElementById('phraseTarget').textContent = lesson.text[state.targetLang];
+      const pinyinEl = document.getElementById('phrasePinyin');
+      if (state.targetLang === 'zh-CN' && lesson.pinyin['zh-CN']) {
+        pinyinEl.textContent = lesson.pinyin['zh-CN'];
+        pinyinEl.style.display = 'block';
+      } else {
+        pinyinEl.style.display = 'none';
+      }
+      document.getElementById('phraseNative').textContent = lesson.text[state.nativeLang];
+
+      // Botões de áudio principal
+      document.getElementById('speakNormalBtn').onclick = () => speak(lesson.text[state.targetLang], state.targetLang, 1);
+      document.getElementById('speakSlowBtn').onclick = () => speak(lesson.text[state.targetLang], state.targetLang, 0.7);
+
+      // Vocabulário da frase
+      const vocabEl = document.getElementById('vocabBreakdown');
+      vocabEl.innerHTML = '';
+      lesson.words.forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'vocab-word-card';
+        const showPinyin = state.targetLang === 'zh-CN' && w.pinyin;
+        card.innerHTML = `
+          <div class="vocab-word-info">
+            <span class="vocab-word-target">${w[state.targetLang]}</span>
+            ${showPinyin ? `<span class="vocab-word-pinyin">${w.pinyin}</span>` : ''}
+            <span class="vocab-word-native">${w[state.nativeLang]}</span>
+          </div>
+          <button class="mini-audio-btn" title="Ouvir palavra" aria-label="Ouvir ${w[state.targetLang]}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+        `;
+        card.querySelector('.mini-audio-btn').addEventListener('click', () => speak(w[state.targetLang], state.targetLang, 0.9));
+        vocabEl.appendChild(card);
+      });
+
+      document.getElementById('prevStepBtn').disabled = state.stepIndex === 0;
+    }
+
+    // Construir Glossário único a partir das lições
+    function getUniqueGlossary() {
+      const seen = new Set();
+      const items = [];
+      LESSONS.forEach(lesson => {
+        lesson.words.forEach(w => {
+          const key = w['en-US'];
+          if (!seen.has(key)) {
+            seen.add(key);
+            items.push(w);
+          }
+        });
+      });
+      return items;
+    }
+
+    // Renderizar Glossário
+    function renderGlossary() {
+      const query = document.getElementById('glossarySearch').value.trim().toLowerCase();
+      const list = document.getElementById('glossaryList');
+      list.innerHTML = '';
+
+      const items = getUniqueGlossary().filter(w => {
+        if (!query) return true;
+        return (
+          w[state.targetLang].toLowerCase().includes(query) ||
+          w[state.nativeLang].toLowerCase().includes(query) ||
+          (w.pinyin && w.pinyin.toLowerCase().includes(query))
+        );
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding: 24px; color: var(--text-muted);">Nenhuma palavra encontrada.</div>`;
+        return;
+      }
+
+      items.forEach(w => {
+        const el = document.createElement('div');
+        el.className = 'glossary-item';
+        const showPinyin = state.targetLang === 'zh-CN' && w.pinyin;
+        el.innerHTML = `
+          <div class="vocab-word-info">
+            <span class="vocab-word-target">${w[state.targetLang]}</span>
+            ${showPinyin ? `<span class="vocab-word-pinyin">${w.pinyin}</span>` : ''}
+            <span class="vocab-word-native">${w[state.nativeLang]}</span>
+          </div>
+          <button class="mini-audio-btn" title="Ouvir palavra">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+        `;
+        el.querySelector('.mini-audio-btn').addEventListener('click', () => speak(w[state.targetLang], state.targetLang, 0.9));
+        list.appendChild(el);
+      });
+    }
+
+    // Renderizar Conversação
+    function renderDialogue() {
+      const selector = document.getElementById('dialogueSelector');
+      selector.innerHTML = '';
+      DIALOGUES.forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = `cat-pill ${state.activeDialogueId === d.id ? 'active' : ''}`;
+        btn.textContent = d.title;
+        btn.addEventListener('click', () => {
+          state.activeDialogueId = d.id;
+          state.showPromptTranslation = false;
+          state.selectedOptionIdx = null;
+          renderDialogue();
+        });
+        selector.appendChild(btn);
+      });
+
+      const d = DIALOGUES.find(item => item.id === state.activeDialogueId);
+      const card = document.getElementById('dialogueCard');
+      const showPinyin = state.targetLang === 'zh-CN';
+
+      card.innerHTML = `
+        <div class="dialogue-header">
+          <span class="dialogue-title">${d.title}</span>
+          <span class="cat-tag">Prática</span>
+        </div>
+
+        <div class="chat-bubble incoming">
+          <span class="chat-speaker">Falante Nativo</span>
+          <span class="chat-text">${d.prompt[state.targetLang]}</span>
+          ${showPinyin ? `<span class="chat-pinyin">${d.promptPinyin}</span>` : ''}
+          ${state.showPromptTranslation ? `<span class="chat-translation">${d.prompt[state.nativeLang]}</span>` : ''}
+          <div class="chat-actions">
+            <button class="chat-chip-btn" id="playPromptBtn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg>
+              Ouvir
+            </button>
+            <button class="chat-chip-btn" id="toggleTransBtn">
+              ${state.showPromptTranslation ? 'Ocultar tradução' : 'Ver tradução'}
+            </button>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 6px;">Escolha a melhor resposta:</div>
+        <div class="reply-options" id="replyOptions"></div>
+        <div class="feedback-box" id="dialogueFeedback"></div>
+      `;
+
+      document.getElementById('playPromptBtn').addEventListener('click', () => speak(d.prompt[state.targetLang], state.targetLang, 0.95));
+      document.getElementById('toggleTransBtn').addEventListener('click', () => {
+        state.showPromptTranslation = !state.showPromptTranslation;
+        renderDialogue();
+      });
+
+      const optsContainer = document.getElementById('replyOptions');
+      const feedback = document.getElementById('dialogueFeedback');
+
+      d.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'reply-btn';
+        if (state.selectedOptionIdx === idx) {
+          btn.classList.add(opt.correct ? 'correct' : 'wrong');
+        }
+        btn.innerHTML = `
+          <span class="vocab-word-target">${opt.text[state.targetLang]}</span>
+          ${showPinyin ? `<span class="vocab-word-pinyin">${opt.pinyin}</span>` : ''}
+          <span class="vocab-word-native">${opt.text[state.nativeLang]}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.selectedOptionIdx = idx;
+          speak(opt.text[state.targetLang], state.targetLang, 1);
+          renderDialogue();
+        });
+        optsContainer.appendChild(btn);
+      });
+
+      if (state.selectedOptionIdx !== null) {
+        const chosen = d.options[state.selectedOptionIdx];
+        feedback.className = `feedback-box show ${chosen.correct ? 'success' : 'error'}`;
+        feedback.textContent = chosen.correct
+          ? 'Muito bem! Resposta natural e correta.'
+          : 'Ops! Essa resposta não faz muito sentido no contexto. Tente a outra!';
+      }
+    }
+
+    function renderAll() {
+      renderCategories();
+      renderLesson();
+      renderGlossary();
+      renderDialogue();
+    }
+
+    // Navegação entre passos
+    document.getElementById('prevStepBtn').addEventListener('click', () => {
+      if (state.stepIndex > 0) {
+        state.stepIndex--;
+        renderLesson();
+      }
+    });
+
+    function goNextStep(skipped = false) {
+      const lessons = getFilteredLessons();
+      if (state.stepIndex < lessons.length - 1) {
+        state.stepIndex++;
+      } else {
+        state.stepIndex = 0;
+        showToast('Ciclo concluído! Voltando ao Passo 1.');
+      }
+      if (skipped) showToast('Passo pulado.');
+      renderLesson();
+    }
+
+    document.getElementById('nextStepBtn').addEventListener('click', () => goNextStep(false));
+    document.getElementById('skipStepBtn').addEventListener('click', () => goNextStep(true));
+
+    // Busca no glossário
+    document.getElementById('glossarySearch').addEventListener('input', renderGlossary);
+
+    // Navegação das abas inferiores
+    document.querySelectorAll('.bottom-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.bottom-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // Inicialização
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    initLangSelectors();
+    renderAll();
+  </script>
+</body>
+</html>
+```
